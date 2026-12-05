@@ -17,14 +17,14 @@ let
 
   pkgsFor =
     system:
-    nixpkgs.legacyPackages.${system} or (import nixpkgs {
+    (import nixpkgs {
       inherit system;
       config = nixpkgsConfig;
     });
 
   unstablePkgsFor =
     system:
-    nixpkgs-unstable.legacyPackages.${system} or (import nixpkgs-unstable {
+    (import nixpkgs-unstable {
       inherit system;
       config = nixpkgsConfig;
     });
