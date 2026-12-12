@@ -12,6 +12,7 @@ let
   sepR = builtins.fromJSON ''"\ue0b8"''; # solid, segment ends
   sepL = builtins.fromJSON ''"\ue0ba"''; # solid, segment starts (right side)
   sepThin = builtins.fromJSON ''"\ue0bb"''; # thin divider
+  sepEnd = builtins.fromJSON ''"\ue0bc"'';
 in
 {
   options.modules.tmux = {
@@ -52,7 +53,7 @@ in
         set -g status-left-length 40
         set -g status-right-length 120
 
-        set -g status-left "#[fg=#${theme.base00},bg=#${theme.base0D},bold]   #S #[fg=#${theme.base03},bg=#${theme.base0D},nobold,noitalics,nounderscore]${sepL}#[fg=#${theme.base05},bg=#${theme.base03}]   #{session_windows} #[fg=#${theme.base00},bg=#${theme.base03}]${sepL}"       
+        set -g status-left "#[fg=#${theme.base00},bg=#${theme.base0D},bold]   #S #[fg=#${theme.base03},bg=#${theme.base0D},nobold,noitalics,nounderscore]${sepL}#[fg=#${theme.base05},bg=#${theme.base03}]   #{session_windows} #[fg=#${theme.base03},bg=default]${sepEnd}"    
 
         set -g status-right "#{prefix_highlight}#[fg=#${theme.base03},bg=default,nobold,noitalics,nounderscore]${sepL}#[fg=#${theme.base05},bg=#${theme.base03}] %Y-%m-%d #[fg=#${theme.base05},bg=#${theme.base03},nobold,noitalics,nounderscore]${sepThin}#[fg=#${theme.base05},bg=#${theme.base03}] %H:%M #[fg=#${theme.base0C},bg=#${theme.base03},nobold,noitalics,nounderscore]${sepL}#[fg=#${theme.base00},bg=#${theme.base0C},bold] 󰒋 #H "
 
