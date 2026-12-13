@@ -6,15 +6,16 @@
 }:
 let
   cfg = config.modules.nh;
+  flakeDir = "${config.home.homeDirectory}/nix-config";
   rebuildHomeScript = pkgs.writeShellScriptBin "switch" ''
     if [ -z "$1" ]; then
       echo "Error: Please specify a configuration name (e.g., laptop, pc)"
       exit 1
     fi
 
-    cd /home/blckhrt/nix-config || exit
+    cd ${flakeDir} || exit
     git add .
-    nh home switch /home/blckhrt/nix-config -c "$1"
+    nh home switch ${flakeDir} -c "$1"
   '';
 in
 {
@@ -24,7 +25,7 @@ in
   config = lib.mkIf cfg.enable {
     programs.nh = {
       enable = true;
-      homeFlake = "/home/blckhrt/nix-config/";
+      homeFlake = flakeDir;
       clean = {
         enable = true;
         dates = "weekly";

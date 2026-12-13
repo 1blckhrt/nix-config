@@ -37,7 +37,7 @@ in
       packages = builtins.attrValues {
         inherit (pkgs) fzf;
         inherit (pkgs.nerd-fonts) jetbrains-mono;
-        inherit (unstablePkgs) tack;
+        inherit (unstablePkgs) tack nixos-rebuild-ng;
       };
     };
 
