@@ -53,21 +53,41 @@ let
   mkDevShell =
     pkgs:
     pkgs.mkShell {
-      packages = builtins.attrValues {
-        inherit (pkgs)
-          convco
-          just
-          nixfmt
-          statix
-          nil
-          rumdl
-          shellcheck
-          shfmt
-          python3
-          ruff
-          ty
-          ;
-      };
+      packages =
+        builtins.attrValues {
+          inherit (pkgs)
+            convco
+            just
+            nixfmt
+            statix
+            nil
+            rumdl
+            shellcheck
+            shfmt
+            python3
+            ruff
+            ty
+            ;
+        }
+        ++ [
+          (pkgs.writeShellScriptBin "update" ''
+            set -e
+            tack update nixpkgs
+            mkdir -p ~/.local/state/nix-config
+            date +%s > ~/.local/state/nix-config/last-update
+
+            read -r -p "Commit changes? [y/N] " answer
+
+            if [[ "$answer" =~ ^[Yy]$ ]]; then
+              git add -A
+              git commit -m "chore: update pins"
+            fi
+          '')
+        ];
+
+      shellHook = ''
+        python ${./scripts/last_update.py}
+      '';
     };
 
   treefmt = pkgs: inputs.treefmt-nix.lib.evalModule pkgs ./treefmt.nix;
