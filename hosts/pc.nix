@@ -29,6 +29,16 @@ in
 
     programs.home-manager.enable = true;
 
+    nix = {
+      package = unstablePkgs.lixPackageSets.latest.lix;
+      settings = {
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+      };
+    };
+
     home = {
       sessionPath = [
         "$HOME/.local/bin"
