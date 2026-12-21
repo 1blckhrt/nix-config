@@ -1,12 +1,13 @@
 {
   config,
   pkgs,
-  inputs,
+  unstablePkgs,
   lib,
   ...
 }:
 let
   cfg = config.modules.neovim;
+  inherit (config) theme;
 in
 {
   options.modules.neovim = {
@@ -14,8 +15,66 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [
-      inputs.nvim.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
+    programs.mnw = {
+      enable = true;
+      neovim = unstablePkgs.neovim-unwrapped;
+      luaFiles = [ ../dotfiles/neovim/init.lua ];
+      plugins = {
+        start =
+          (builtins.attrValues {
+            inherit (unstablePkgs.vimPlugins) lazy-nvim plenary-nvim;
+          })
+          ++ [
+            (pkgs.writeTextDir "lua/theme-palette.lua" ''
+              return {
+                base00 = "#${theme.base00}",
+                base01 = "#${theme.base01}",
+                base02 = "#${theme.base02}",
+                base03 = "#${theme.base03}",
+                base04 = "#${theme.base04}",
+                base05 = "#${theme.base05}",
+                base06 = "#${theme.base06}",
+                base07 = "#${theme.base07}",
+                base08 = "#${theme.base08}",
+                base09 = "#${theme.base09}",
+                base0A = "#${theme.base0A}",
+                base0B = "#${theme.base0B}",
+                base0C = "#${theme.base0C}",
+                base0D = "#${theme.base0D}",
+                base0E = "#${theme.base0E}",
+                base0F = "#${theme.base0F}",
+              }
+            '')
+          ];
+        dev.myconfig = {
+          pure =
+            let
+              fs = lib.fileset;
+            in
+            fs.toSource {
+              root = ../dotfiles/neovim;
+              fileset = fs.unions [
+                ../dotfiles/neovim/lua
+              ];
+            };
+          impure = "${config.home.homeDirectory}/nix-config/dotfiles/neovim";
+        };
+      };
+      extraBinPath = builtins.attrValues {
+        inherit (unstablePkgs)
+          # python servers handled by project venvs
+          wl-clipboard
+          xclip
+          nixfmt
+          lua-language-server
+          stylua
+          vscode-langservers-extracted
+          fd
+          ripgrep
+          rumdl
+          prettierd
+          ;
+      };
+    };
   };
 }

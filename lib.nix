@@ -47,6 +47,7 @@ let
           home.stateVersion = "26.05";
         }
         hostModule
+        inputs.mnw.homeManagerModules.mnw
       ];
     };
 

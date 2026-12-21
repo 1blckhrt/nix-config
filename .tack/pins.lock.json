@@ -1,9 +1,9 @@
 {
   "$declared": {
     "home-manager": "github:nix-community/home-manager/release-26.11",
+    "mnw": "github:Gerg-L/mnw",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
     "nixpkgs-unstable": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst",
-    "nvim": "github:1blckhrt/neovim-config",
     "treefmt-nix": "github:numtide/treefmt-nix"
   },
   "home-manager": {
@@ -13,6 +13,15 @@
     "rev": "2020811f261f0a8257e5da64fcff740fb11e6b2e",
     "narHash": "sha256-xM7h7yqLkcKaEeRxS8BCQp1h+CJFV/e7UpSgYVuA8jc=",
     "lastModified": 1796789813,
+    "public": true
+  },
+  "mnw": {
+    "type": "github",
+    "owner": "Gerg-L",
+    "repo": "mnw",
+    "rev": "a582dbedf7c8ec7effa6939ac5bdd23b27267d1b",
+    "narHash": "sha256-6IWPAMEotKY/nQvs1kU6qwMwCXTeW5HlOhw2RwFHFdI=",
+    "lastModified": 1790357809,
     "public": true
   },
   "nixpkgs": {
@@ -30,14 +39,6 @@
     "rev": "5845f98838c97f955775009bea141c8e442b692c",
     "narHash": "sha256-xAEEzGwcA8fmOi+Ru9FYV3NxOk5dY4TaR9F99weRPB4=",
     "lastModified": 1797024251
-  },
-  "nvim": {
-    "type": "github",
-    "owner": "1blckhrt",
-    "repo": "neovim-config",
-    "rev": "8ed7f5fb1c677ffff1667992d0233e35c0611e60",
-    "narHash": "sha256-Qbrc+XyDuxHGhOKdKF9/r/buqR6y+co/u+R5WinlXeo=",
-    "lastModified": 1796782464
   },
   "treefmt-nix": {
     "type": "github",
