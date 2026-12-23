@@ -41,14 +41,14 @@ vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,
 
 -- Diagnostics
 vim.diagnostic.config({
-  signs = {
-    text = {
-      [vim.diagnostic.severity.ERROR] = " ",
-      [vim.diagnostic.severity.WARN] = " ",
-      [vim.diagnostic.severity.INFO] = " ",
-      [vim.diagnostic.severity.HINT] = " ",
-    },
-  },
+	signs = {
+		text = {
+			[vim.diagnostic.severity.ERROR] = " ",
+			[vim.diagnostic.severity.WARN] = " ",
+			[vim.diagnostic.severity.INFO] = " ",
+			[vim.diagnostic.severity.HINT] = " ",
+		},
+	},
 })
 
 -- Keymaps
@@ -76,28 +76,28 @@ map({ "n", "v" }, "<leader>p", '"+p', { desc = "Paste from system clipboard" })
 
 -- Plugins
 if mnw ~= nil then
-  require("lazy").setup({
-    dev = {
-      path = mnw.configDir .. "/pack/mnw/opt",
-      patterns = { "" },
-      fallback = true,
-    },
+	require("lazy").setup({
+		dev = {
+			path = mnw.configDir .. "/pack/mnw/opt",
+			patterns = { "" },
+			fallback = true,
+		},
 
-    performance = {
-      reset_packpath = false,
-      rtp = {
-        reset = false,
-      },
-    },
+		performance = {
+			reset_packpath = false,
+			rtp = {
+				reset = false,
+			},
+		},
 
-    install = {
-      missing = true,
-    },
+		install = {
+			missing = true,
+		},
 
-    spec = {
-      { import = "plugins" },
-    },
-  })
+		spec = {
+			{ import = "plugins" },
+		},
+	})
 else
-  print("mnw not found...")
+	print("mnw not found...")
 end

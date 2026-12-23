@@ -94,7 +94,7 @@ return {
 		dashboard = {
 			sections = {
 				{ section = "header" },
-				{ section = "keys", gap = 2 },
+				{ section = "keys", gap = 0 },
 				{ section = "startup" },
 			},
 		},

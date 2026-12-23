@@ -18,7 +18,7 @@ in
   };
 
   config = {
-    theme = colors.schemes.gruvbox-material-dark;
+    theme = colors.schemes.github-dark;
     modules = {
       nh.enable = true;
       neovim.enable = true;
@@ -47,7 +47,7 @@ in
       packages = builtins.attrValues {
         inherit (pkgs) fzf;
         inherit (pkgs.nerd-fonts) jetbrains-mono;
-        inherit (unstablePkgs) tack nixos-rebuild-ng;
+        inherit (unstablePkgs) tack;
       };
     };
 
