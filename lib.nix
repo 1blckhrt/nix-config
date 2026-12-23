@@ -71,19 +71,12 @@ let
             ;
         }
         ++ [
-          (pkgs.writeShellScriptBin "update" ''
-            set -e
-            tack update nixpkgs
-            mkdir -p ~/.local/state/nix-config
-            date +%s > ~/.local/state/nix-config/last-update
-
-            read -r -p "Commit changes? [y/N] " answer
-
-            if [[ "$answer" =~ ^[Yy]$ ]]; then
-              git add -A
-              git commit -m "chore: update pins"
-            fi
-          '')
+          (pkgs.writers.writePython3Bin "nvidia-update" { flakeIgnore = [ "E501" ]; } (
+            builtins.readFile ./scripts/nvidia-update.py
+          ))
+          (pkgs.writers.writePython3Bin "update" { flakeIgnore = [ "E501" ]; } (
+            builtins.readFile ./scripts/update-commit.py
+          ))
         ];
 
       shellHook = ''

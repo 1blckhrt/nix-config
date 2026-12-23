@@ -55,9 +55,8 @@ in
       enable = true;
       gpu.nvidia = {
         enable = true;
-        version = "595.112.07";
-        sha256 = "sha256-Gjjs1Tii2mIypzMBhAY69Z6fyUbJCMylVb0HkJhIufA=";
-      };
+      }
+      // builtins.fromTOML (builtins.readFile ../data/nvidia.toml);
     };
 
     fonts.fontconfig.enable = true;
