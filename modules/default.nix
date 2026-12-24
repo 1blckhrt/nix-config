@@ -7,5 +7,6 @@
     ./nh.nix
     ./tmux.nix
     ./zsh.nix
+    ./sway.nix
   ];
 }

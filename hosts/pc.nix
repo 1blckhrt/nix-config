@@ -25,6 +25,7 @@ in
       tmux.enable = true;
       zsh.enable = true;
       alacritty.enable = true;
+      sway.enable = true;
     };
 
     programs.home-manager.enable = true;

@@ -1,0 +1,4 @@
+[[block]]
+block = "time"
+interval = 5
+format = "   $timestamp.datetime(f:'%a %b %d %I:%M %p') "
