@@ -21,13 +21,16 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("host")
     args = parser.parse_args()
+    host = args.host
 
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     pending = STATE_DIR / "switch-pending"
 
     run("git", "pull", "--ff-only")
     run("sudo", "nala", "upgrade")
-    run("nvidia-update")
+
+    if host == "pc":
+        run("nvidia-update")
 
     if not pending.exists():
         run("tack", "update", "nixpkgs")
@@ -35,7 +38,7 @@ def main() -> None:
         (STATE_DIR / "last-update").write_text(f"{int(time.time())}\n")
         pending.touch()
 
-    run("nh", "home", "switch", str(FLAKE_DIR), "-c", args.host)
+    run("nh", "home", "switch", str(FLAKE_DIR), "-c", host)
     pending.unlink()
 
     answer = input("Commit changes? [y/N] ")
